@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OROLSEC | Elite Cybersecurity & Development</title>
+    
+    <!-- Fonts: Outfit for a modern, tech-focused look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght=300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#050B14',
+                            blue: '#00F0FF',
+                            purple: '#8A2BE2',
+                            green: '#00FF66'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base styles */
+        body {
+            background-color: #050B14; /* Deep space dark */
+            color: #ffffff;
+            overflow-x: hidden;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(5, 11, 20, 1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* --- BACKGROUND ANIMATION BLOBS --- */
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .blob {
+            position: absolute;
+            filter: blur(120px); /* Massive blur for smooth gradients */
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: moveBlob 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(138, 43, 226, 0.4));
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.6), rgba(0, 255, 102, 0.4));
+            bottom: -20%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #00F0FF, transparent);
+            top: 40%;
+            left: 40%;
+            animation-duration: 25s;
+        }
+
+        @keyframes moveBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(100px, -150px) scale(1.1); }
+            100% { transform: translate(-50px, 100px) scale(0.9); }
+        }
+
+        /* --- LIQUID GLASS UTILITIES (iOS Style) --- */
+        .liquid-glass {
+            background: rgba(20, 30, 50, 0.25);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .liquid-card {
+            background: rgba(25, 35, 60, 0.2);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 24px;
+        }
+
+        .liquid-card:hover {
+            transform: translateY(-10px);
+            background: rgba(30, 45, 80, 0.3);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.15), inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .liquid-btn {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .liquid-btn:hover::before {
+            left: 100%;
+        }
+
+        .liquid-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+
+        /* Active Language Style */
+        .lang-active {
+            color: #00F0FF;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #00F0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Cyber Radar Pulse Animation */
+        .radar-sweep {
+            position: relative;
+        }
+        .radar-sweep::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle, rgba(138,43,226,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulseRadar 3s infinite linear;
+        }
+        @keyframes pulseRadar {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyber-blue selection:text-black">
+
+    <!-- Background Animated Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Notification Overlay (iOS-style Liquid Modal with Error Details support) -->
+    <div id="status-modal" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="liquid-glass max-w-md w-full p-8 rounded-3xl text-center border-white/20 shadow-2xl transform scale-90 transition-transform duration-300" id="status-card">
+            <div id="status-icon" class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl mb-4">
+                <!-- Dynamic Icon -->
+            </div>
+            <h3 id="status-title" class="text-2xl font-bold mb-2"></h3>
+            <p id="status-message" class="text-gray-300 text-sm mb-4"></p>
+            
+            <!-- Error Details Block -->
+            <div id="error-details-box" class="hidden bg-red-950/30 border border-red-500/20 rounded-xl p-3 mb-6 text-left">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-red-400 block mb-1">System diagnostics:</span>
+                <code id="error-details-code" class="text-xs text-red-300 font-mono break-all block"></code>
+            </div>
+
+            <button onclick="closeStatusModal()" class="liquid-btn rounded-xl py-2.5 px-6 font-semibold text-sm inline-block" data-i18n="modal_close_btn">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Header (Liquid Glass) -->
+    <nav class="fixed w-full z-40 transition-all duration-300 py-4 px-6 md:px-12 mt-4">
+        <div class="max-w-7xl mx-auto liquid-glass rounded-full px-6 py-3 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyber-blue to-cyber-purple flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.5)] group-hover:shadow-[0_0_25px_rgba(0,240,255,0.8)] transition-all">
+                    <i class="fa-solid fa-shield-halved text-black text-sm"></i>
+                </div>
+                <span class="font-bold text-xl tracking-widest uppercase">OROL<span class="text-cyber-blue">SEC</span></span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8 font-medium text-sm text-gray-200">
+                <a href="#services" class="hover:text-white hover:text-shadow-[0_0_10px_#fff] transition-all" data-i18n="nav_services">Services</a>
+                <a href="#expertise" class="hover:text-white hover:text-shadow-[0_0_10px_#fff] transition-all" data-i18n="nav_about">Expertise</a>
+                <a href="#contact" class="hover:text-white hover:text-shadow-[0_0_10px_#fff] transition-all" data-i18n="nav_contact">Contact</a>
+            </div>
+
+            <!-- Language Toggle -->
+            <div class="flex items-center gap-3">
+                <div class="liquid-btn rounded-full px-3 py-1.5 flex items-center gap-2 text-xs cursor-pointer select-none" id="lang-toggle">
+                    <span id="lang-en" class="lang-active transition-colors">EN</span>
+                    <span class="text-gray-500">|</span>
+                    <span id="lang-ru" class="text-gray-400 hover:text-white transition-colors">RU</span>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-white hover:text-cyber-blue focus:outline-none ml-2" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-2 mx-auto max-w-sm liquid-glass rounded-2xl p-4 flex flex-col gap-3 text-center text-sm">
+            <a href="#services" onclick="toggleMobileMenu()" class="py-2 hover:text-cyber-blue transition-colors" data-i18n="nav_services">Services</a>
+            <a href="#expertise" onclick="toggleMobileMenu()" class="py-2 hover:text-cyber-blue transition-colors" data-i18n="nav_about">Expertise</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="py-2 hover:text-cyber-blue transition-colors" data-i18n="nav_contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center pt-24 pb-12 px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center">
+            
+            <div class="liquid-btn rounded-full px-6 py-2 mb-8 inline-flex items-center gap-2 text-sm text-cyber-blue reveal border-cyber-blue/30 shadow-[0_0_20px_rgba(0,240,255,0.1)]">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-blue opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-cyber-blue"></span>
+                </span>
+                <span data-i18n="hero_badge">Silicon Valley Based Agency</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6 leading-tight reveal" style="transition-delay: 0.1s;">
+                <span data-i18n="hero_title_1">Securing Your</span><br>
+                <span class="text-gradient" data-i18n="hero_title_2">Digital Reality.</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mb-12 font-light reveal" style="transition-delay: 0.2s;" data-i18n="hero_subtitle">
+                Elite cybersecurity analysis, compliance engineering, and guaranteed secure premium full-stack software development. We build the fortresses of tomorrow.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 reveal" style="transition-delay: 0.3s;">
+                <a href="#contact" class="liquid-glass rounded-2xl px-8 py-4 font-semibold hover:bg-white/10 hover:shadow-[0_0_30px_rgba(0,240,255,0.3)] hover:border-cyber-blue/50 transition-all flex items-center justify-center gap-3 group">
+                    <span data-i18n="hero_btn_1">Initiate Audit</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#services" class="liquid-btn rounded-2xl px-8 py-4 font-medium flex items-center justify-center gap-3">
+                    <span data-i18n="hero_btn_2">Explore Expertise</span>
+                </a>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4" data-i18n="services_title">Core Competencies</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-cyber-blue to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="liquid-card p-8 reveal">
+                    <div class="w-14 h-14 rounded-xl liquid-glass flex items-center justify-center mb-6 text-2xl text-cyber-blue border-cyber-blue/30">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-i18n="srv_1_title">Cyber Resilience Analysis</h3>
+                    <p class="text-gray-400 leading-relaxed font-light" data-i18n="srv_1_desc">
+                        Deep-dive penetration testing and vulnerability assessments. We simulate advanced persistent threats (APT) to ensure your enterprise infrastructure can withstand modern cyber warfare.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="liquid-card p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-xl liquid-glass flex items-center justify-center mb-6 text-2xl text-cyber-purple border-cyber-purple/30">
+                        <i class="fa-solid fa-file-shield"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-i18n="srv_2_title">Standards & Compliance</h3>
+                    <p class="text-gray-400 leading-relaxed font-light" data-i18n="srv_2_desc">
+                        Rigorous alignment with global cybersecurity frameworks (ISO 27001, SOC 2, HIPAA). We engineer compliance directly into your operational DNA.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="liquid-card p-8 reveal" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-xl liquid-glass flex items-center justify-center mb-6 text-2xl text-cyber-green border-cyber-green/30">
+                        <i class="fa-solid fa-code-commit"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-i18n="srv_3_title">Secure Software Engineering</h3>
+                    <p class="text-gray-400 leading-relaxed font-light" data-i18n="srv_3_desc">
+                        Development of guaranteed secure software. We integrate DevSecOps from day one, ensuring every line of code is resilient against injection, leaks, and exploitation.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="liquid-card p-8 reveal" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 rounded-xl liquid-glass flex items-center justify-center mb-6 text-2xl text-white border-white/30">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-i18n="srv_4_title">Premium Full-Stack Design</h3>
+                    <p class="text-gray-400 leading-relaxed font-light" data-i18n="srv_4_desc">
+                        We don't just build secure backends; we craft visually stunning, highly scalable frontend interfaces. Beautiful experiences that don't compromise on security.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section id="expertise" class="py-20 px-6 relative z-10 border-y border-white/5 bg-black/20 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-around text-center gap-10">
+            <!-- Metric 1 -->
+            <div class="reveal">
+                <div class="text-5xl font-extrabold text-cyber-blue mb-2">99.9%</div>
+                <div class="text-sm tracking-widest uppercase text-gray-400" data-i18n="metric_1">Threat Prevention</div>
+            </div>
+            <!-- Metric 2 -->
+            <div class="reveal flex flex-col items-center" style="transition-delay: 0.1s;">
+                <div class="relative flex items-center justify-center mb-2">
+                    <div class="absolute w-20 h-20 rounded-full border border-cyber-purple/20 radar-sweep flex items-center justify-center"></div>
+                    <div class="text-5xl font-extrabold text-cyber-purple z-10 relative">32</div>
+                </div>
+                <div class="flex items-center gap-1.5 mt-1 bg-cyber-purple/10 px-2.5 py-0.5 rounded-full border border-cyber-purple/20">
+                    <span class="h-1.5 w-1.5 rounded-full bg-cyber-purple animate-pulse"></span>
+                    <span class="text-[10px] tracking-widest text-cyber-purple uppercase font-bold" data-i18n="metric_loading_tag">Live Operations</span>
+                </div>
+                <div class="text-sm tracking-widest uppercase text-gray-400 mt-2" data-i18n="metric_2">Enterprise Audits</div>
+            </div>
+            <!-- Metric 3 -->
+            <div class="reveal" style="transition-delay: 0.2s;">
+                <div class="text-5xl font-extrabold text-cyber-green mb-2">0</div>
+                <div class="text-sm tracking-widest uppercase text-gray-400" data-i18n="metric_3">Critical Breaches</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="pt-24 pb-12 px-6 relative z-10">
+        <div class="max-w-5xl mx-auto liquid-glass rounded-3xl p-10 md:p-16 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="footer_title">Ready to secure your perimeter?</h2>
+                    <p class="text-gray-400 mb-8" data-i18n="footer_desc">Contact our Silicon Valley headquarters to schedule a confidential consultation.</p>
+                    
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-location-dot text-cyber-blue"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1" data-i18n="address_title">Headquarters</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed" data-i18n="address_text">
+                                3000 Sand Hill Road,<br>
+                                Menlo Park, Silicon Valley,<br>
+                                CA 94025, USA
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-envelope text-cyber-blue"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1">Email</h4>
+                            <a href="mailto:orolsec@atomicmail.io" class="text-sm text-gray-400 hover:text-cyber-blue transition-colors">orolsec@atomicmail.io</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Connection Form -->
+                <div class="liquid-card p-6 bg-black/40 relative">
+                    <form id="contact-form" class="flex flex-col gap-4">
+                        <input id="form-name" type="text" required placeholder="Access Code / Name" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-cyber-blue transition-colors text-white placeholder-gray-500" data-i18n-ph="form_name">
+                        <input id="form-email" type="email" required placeholder="Secure Email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-cyber-blue transition-colors text-white placeholder-gray-500" data-i18n-ph="form_email">
+                        <textarea id="form-msg" required rows="4" placeholder="Encrypted Message..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-cyber-blue transition-colors text-white placeholder-gray-500 resize-none" data-i18n-ph="form_msg"></textarea>
+                        
+                        <button type="submit" id="submit-btn" class="liquid-glass hover:bg-cyber-blue hover:text-black transition-all w-full rounded-xl py-3 font-bold mt-2 border-cyber-blue/30 flex items-center justify-center gap-2">
+                            <span id="btn-text" data-i18n="form_btn">Establish Connection</span>
+                            <div id="btn-loader" class="hidden w-5 h-5 border-2 border-t-transparent border-white rounded-full animate-spin"></div>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 px-6">
+            <p>&copy; 2026 OROLSEC Agency. <span data-i18n="footer_rights">All rights reserved.</span></p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="https://github.com/orolsec" target="_blank" rel="noopener noreferrer" class="hover:text-cyber-blue transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+                <a href="#" class="hover:text-cyber-blue transition-colors"><i class="fa-brands fa-x-twitter text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- 1. Translation Dictionary (English & Russian) ---
+        const translations = {
+            en: {
+                nav_services: "Services",
+                nav_about: "Expertise",
+                nav_contact: "Contact",
+                hero_badge: "Silicon Valley Based Agency",
+                hero_title_1: "Securing Your",
+                hero_title_2: "Digital Reality.",
+                hero_subtitle: "Elite cybersecurity analysis, compliance engineering, and guaranteed secure premium full-stack software development. We build the fortresses of tomorrow.",
+                hero_btn_1: "Initiate Audit",
+                hero_btn_2: "Explore Expertise",
+                services_title: "Core Competencies",
+                srv_1_title: "Cyber Resilience Analysis",
+                srv_1_desc: "Deep-dive penetration testing and vulnerability assessments. We simulate advanced persistent threats (APT) to ensure your enterprise infrastructure can withstand modern cyber warfare.",
+                srv_2_title: "Standards & Compliance",
+                srv_2_desc: "Rigorous alignment with global cybersecurity frameworks (ISO 27001, SOC 2, HIPAA). We engineer compliance directly into your operational DNA.",
+                srv_3_title: "Secure Software Engineering",
+                srv_3_desc: "Development of guaranteed secure software. We integrate DevSecOps from day one, ensuring every line of code is resilient against injection, leaks, and exploitation.",
+                srv_4_title: "Premium Full-Stack Design",
+                srv_4_desc: "We don't just build secure backends; we craft visually stunning, highly scalable frontend interfaces. Beautiful experiences that don't compromise on security.",
+                metric_1: "Threat Prevention",
+                metric_2: "Enterprise Audits",
+                metric_3: "Critical Breaches",
+                metric_loading_tag: "Live Operations",
+                footer_title: "Ready to secure your perimeter?",
+                footer_desc: "Contact our Silicon Valley headquarters to schedule a confidential consultation.",
+                address_title: "Headquarters",
+                address_text: "3000 Sand Hill Road,<br>Menlo Park, Silicon Valley,<br>CA 94025, USA",
+                form_name: "Access Code / Name",
+                form_email: "Secure Email",
+                form_msg: "Encrypted Message...",
+                form_btn: "Establish Connection",
+                form_sending: "Establishing Link...",
+                footer_rights: "All rights reserved.",
+                modal_close_btn: "Close Connection",
+                modal_success_title: "Handshake Complete",
+                modal_success_desc: "Secure link established. Our operational group has received your request and will contact you shortly via encrypted channels.",
+                modal_error_title: "Transmission Failed",
+                modal_error_desc: "Failed to transmit secure package. Please see the system diagnostics below for exact failure parameters."
+            },
+            ru: {
+                nav_services: "Услуги",
+                nav_about: "Экспертиза",
+                nav_contact: "Контакты",
+                hero_badge: "Агентство из Кремниевой Долины",
+                hero_title_1: "Защита Вашей",
+                hero_title_2: "Цифровой Реальности.",
+                hero_subtitle: "Элитный анализ кибербезопасности, комплаенс-инжиниринг и гарантированно безопасная премиум фулл-стек разработка. Мы строим крепости завтрашнего дня.",
+                hero_btn_1: "Начать аудит",
+                hero_btn_2: "Наш опыт",
+                services_title: "Ключевые Компетенции",
+                srv_1_title: "Анализ Киберустойчивости",
+                srv_1_desc: "Глубокое тестирование на проникновение и оценка уязвимостей. Мы симулируем современные угрозы (APT), чтобы ваша инфраструктура выдержала любую кибератаку.",
+                srv_2_title: "Стандарты и Комплаенс",
+                srv_2_desc: "Строгое соответствие мировым стандартам кибербезопасности (ISO 27001, SOC 2, HIPAA). Мы внедряем комплаенс прямо в вашу операционную ДНК.",
+                srv_3_title: "Безопасная Разработка ПО",
+                srv_3_desc: "Разработка гарантированно безопасного программного обеспечения. Интеграция DevSecOps с первого дня для защиты кода от утечек и эксплойтов.",
+                srv_4_title: "Премиум Фулл-Стек",
+                srv_4_desc: "Мы создаем не только безопасные бэкенды, но и потрясающие, масштабируемые фронтенд-интерфейсы. Красота без компромиссов в безопасности.",
+                metric_1: "Предотвращение Угроз",
+                metric_2: "Аудитов Предприятий",
+                metric_3: "Критических Взломов",
+                metric_loading_tag: "Активные Сессии",
+                footer_title: "Готовы защитить периметр?",
+                footer_desc: "Свяжитесь с нашей штаб-квартирой в Кремниевой долине для назначения конфиденциальной консультации.",
+                address_title: "Штаб-квартира",
+                address_text: "3000 Sand Hill Road,<br>Menло-Парк, Кремниевая долина,<br>Калифорния 94025, США",
+                form_name: "Код доступа / Имя",
+                form_email: "Защищенный Email",
+                form_msg: "Зашифрованное сообщение...",
+                form_btn: "Установить соединение",
+                form_sending: "Канал создаётся...",
+                footer_rights: "Все права защищены.",
+                modal_close_btn: "Закрыть соединение",
+                modal_success_title: "Соединение Установлено",
+                modal_success_desc: "Безопасное рукопожатие выполнено. Наша оперативная группа получила ваш запрос и свяжется по защищенным каналам в ближайшее время.",
+                modal_error_title: "Сбой Передачи",
+                modal_error_desc: "Не удалось отправить зашифрованный пакет. Ознакомьтесь с диагностической ошибкой ниже для выявления причин.",
+            }
+        };
+
+        let currentLang = 'en';
+
+        // Translate Function
+        function updateLanguage(lang) {
+            currentLang = lang;
+            const dict = translations[lang];
+
+            // Update text contents
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (dict[key]) {
+                    el.setAttribute('placeholder', dict[key]);
+                }
+            });
+
+            // Update UI toggle buttons
+            const enBtn = document.getElementById('lang-en');
+            const ruBtn = document.getElementById('lang-en').nextElementSibling.nextElementSibling;
+            
+            if (lang === 'en') {
+                enBtn.classList.add('lang-active');
+                enBtn.classList.remove('text-gray-400');
+                ruBtn.classList.remove('lang-active');
+                ruBtn.classList.add('text-gray-400');
+            } else {
+                ruBtn.classList.add('lang-active');
+                ruBtn.classList.remove('text-gray-400');
+                enBtn.classList.remove('lang-active');
+                enBtn.classList.add('text-gray-400');
+            }
+            
+            document.documentElement.lang = lang;
+        }
+
+        // Language Toggle Event Listener
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            const newLang = currentLang === 'en' ? 'ru' : 'en';
+            updateLanguage(newLang);
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- 2. Scroll Reveal Animations ---
+        function revealOnScroll() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', () => {
+            revealOnScroll();
+        });
+
+        // --- 3. iOS Style Glass Modal Management ---
+        function showStatusModal(isSuccess, errorDiagnostics = '') {
+            const modal = document.getElementById('status-modal');
+            const card = document.getElementById('status-card');
+            const icon = document.getElementById('status-icon');
+            const title = document.getElementById('status-title');
+            const message = document.getElementById('status-message');
+            const errorBox = document.getElementById('error-details-box');
+            const errorCode = document.getElementById('error-details-code');
+            const dict = translations[currentLang];
+
+            if (isSuccess) {
+                icon.className = "w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl mb-4 bg-cyber-green/20 text-cyber-green border border-cyber-green/30";
+                icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                title.textContent = dict.modal_success_title;
+                message.textContent = dict.modal_success_desc;
+                errorBox.classList.add('hidden');
+            } else {
+                icon.className = "w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl mb-4 bg-red-500/20 text-red-400 border border-red-500/30";
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                title.textContent = dict.modal_error_title;
+                message.textContent = dict.modal_error_desc;
+                
+                if (errorDiagnostics) {
+                    errorCode.textContent = errorDiagnostics;
+                    errorBox.classList.remove('hidden');
+                } else {
+                    errorBox.classList.add('hidden');
+                }
+            }
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            card.classList.remove('scale-90');
+            card.classList.add('scale-100');
+        }
+
+        // Close Status Modal
+        function closeStatusModal() {
+            const modal = document.getElementById('status-modal');
+            const card = document.getElementById('status-card');
+
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            card.classList.remove('scale-100');
+            card.classList.add('scale-90');
+        }
+
+        // --- 4. Contact Form Submission via Netlify Function ---
+        const form = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnLoader = document.getElementById('btn-loader');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            submitBtn.disabled = true;
+            btnText.textContent = translations[currentLang].form_sending;
+            btnLoader.classList.remove('hidden');
+
+            const payload = {
+                name: document.getElementById('form-name').value,
+                email: document.getElementById('form-email').value,
+                message: document.getElementById('form-msg').value
+            };
+
+            try {
+                const response = await fetch('/api/send', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (response.ok) {
+                    showStatusModal(true);
+                    form.reset();
+                } else {
+                    // Передаем точное описание ошибки с сервера в модальное окно
+                    const errMsg = data.details || `Server responded with status code: ${response.status} (${response.statusText})`;
+                    showStatusModal(false, errMsg);
+                }
+            } catch (error) {
+                // Если случился 404 (нет пути) или CORS
+                const networkDetails = `Endpoint offline (404) or blocked. Make sure you dropped the WHOLE site folder (including netlify.toml and netlify/ directory) on Netlify drag-and-drop panel. Native Error: ${error.message}`;
+                showStatusModal(false, networkDetails);
+            } finally {
+                submitBtn.disabled = false;
+                btnText.textContent = translations[currentLang].form_btn;
+                btnLoader.classList.add('hidden');
+            }
+        });
+        
+    </script>
+</body>
+</html>
